@@ -547,8 +547,6 @@
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rm-meter > span {
-    transition: none;
-  }
+.reduce-motion .rm-meter > span {
+  transition: none;
 }
