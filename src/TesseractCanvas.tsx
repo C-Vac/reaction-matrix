@@ -36,8 +36,9 @@ const DRAG_SENSITIVITY = 0.012;
 const KEY_STEP = 0.12;
 const CLICK_SLOP_PX = 5;
 const HIT_RADIUS_PX = 16;
+/** Host site's own motion setting (.reduce-motion on <html>); the browser/OS setting is ignored (GoblinLife owner, 2026-11-28). */
 function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('reduce-motion');
 }
 
 export function TesseractCanvas({ value, vertices = VERTICES, counts, onPickCorner, onTumble, className = '' }: TesseractCanvasProps) {
